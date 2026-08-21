@@ -1,8 +1,12 @@
 import Link from 'next/link'
+import { Clock } from 'lucide-react'
 
 export default function TrialExpiredPage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-slate-50 px-6 text-center">
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-50 text-amber-600">
+        <Clock size={22} strokeWidth={2} />
+      </span>
       <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700">
         Trial ended
       </span>

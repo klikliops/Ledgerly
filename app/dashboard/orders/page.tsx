@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Receipt, Plus, CheckCircle2, Clock, XCircle } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { formatCurrency, formatDate } from '@/lib/format'
 
@@ -6,6 +7,12 @@ const statusStyles: Record<string, string> = {
   completed: 'bg-emerald-50 text-emerald-700',
   pending: 'bg-amber-50 text-amber-700',
   cancelled: 'bg-red-50 text-red-700',
+}
+
+const statusIcons: Record<string, typeof CheckCircle2> = {
+  completed: CheckCircle2,
+  pending: Clock,
+  cancelled: XCircle,
 }
 
 const paymentStyles: Record<string, string> = {
@@ -29,9 +36,10 @@ export default async function OrdersPage() {
         </div>
         <Link
           href="/dashboard/orders/new"
-          className="rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white"
+          className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-800"
         >
-          + New order
+          <Plus size={15} strokeWidth={2.5} />
+          New order
         </Link>
       </div>
 
@@ -59,8 +67,12 @@ export default async function OrdersPage() {
                 </td>
                 <td className="px-4 py-3">
                   <span
-                    className={`rounded-full px-2.5 py-1 text-xs font-medium capitalize ${statusStyles[o.order_status]}`}
+                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium capitalize ${statusStyles[o.order_status]}`}
                   >
+                    {(() => {
+                      const StatusIcon = statusIcons[o.order_status]
+                      return <StatusIcon size={12} strokeWidth={2.5} />
+                    })()}
                     {o.order_status}
                   </span>
                 </td>
@@ -77,8 +89,11 @@ export default async function OrdersPage() {
             ))}
             {orders?.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-4 py-6 text-center text-slate-400">
-                  No orders yet.
+                <td colSpan={5} className="px-4 py-10 text-center text-slate-400">
+                  <div className="flex flex-col items-center gap-2">
+                    <Receipt size={22} strokeWidth={1.5} className="text-slate-300" />
+                    No orders yet.
+                  </div>
                 </td>
               </tr>
             )}

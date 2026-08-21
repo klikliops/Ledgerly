@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { Trash2, Plus } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { updateProduct, addBomItem, removeBomItem } from '../../actions'
 import { formatCurrency } from '@/lib/format'
@@ -99,7 +100,12 @@ export default async function EditProductPage({
               <form action={removeBomItem}>
                 <input type="hidden" name="id" value={row.id} />
                 <input type="hidden" name="finished_product_id" value={product.id} />
-                <button className="text-red-500 hover:text-red-700">Remove</button>
+                <button
+                  className="rounded-md p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                  title="Remove"
+                >
+                  <Trash2 size={15} strokeWidth={2} />
+                </button>
               </form>
             </li>
           ))}
@@ -137,7 +143,8 @@ export default async function EditProductPage({
               className="w-32 rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
-          <button className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+          <button className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50">
+            <Plus size={15} strokeWidth={2} />
             Add
           </button>
         </form>

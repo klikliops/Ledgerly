@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ShoppingBag, Pencil, Trash2 } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { createProduct, deleteProduct } from './actions'
 import { formatCurrency } from '@/lib/format'
@@ -88,16 +89,22 @@ export default async function ProductsPage({
                   </td>
                   <td className="px-4 py-3">{p.stock_quantity}</td>
                   <td className="px-4 py-3">
-                    <div className="flex justify-end gap-3">
+                    <div className="flex justify-end gap-1">
                       <Link
                         href={`/dashboard/products/${p.id}/edit`}
-                        className="text-slate-500 hover:text-slate-900"
+                        className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-900"
+                        title="Edit"
                       >
-                        Edit
+                        <Pencil size={15} strokeWidth={2} />
                       </Link>
                       <form action={deleteProduct}>
                         <input type="hidden" name="id" value={p.id} />
-                        <button className="text-red-500 hover:text-red-700">Delete</button>
+                        <button
+                          className="rounded-md p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                          title="Delete"
+                        >
+                          <Trash2 size={15} strokeWidth={2} />
+                        </button>
                       </form>
                     </div>
                   </td>
@@ -106,8 +113,11 @@ export default async function ProductsPage({
             })}
             {products?.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-4 py-6 text-center text-slate-400">
-                  No finished products yet.
+                <td colSpan={6} className="px-4 py-10 text-center text-slate-400">
+                  <div className="flex flex-col items-center gap-2">
+                    <ShoppingBag size={22} strokeWidth={1.5} className="text-slate-300" />
+                    No finished products yet.
+                  </div>
                 </td>
               </tr>
             )}

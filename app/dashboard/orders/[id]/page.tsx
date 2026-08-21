@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { Trash2 } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { formatCurrency, formatDate } from '@/lib/format'
 import { updateOrderStatus, deleteOrder } from '../actions'
@@ -41,7 +42,10 @@ export default async function OrderDetailPage({
         </div>
         <form action={deleteOrder}>
           <input type="hidden" name="id" value={order.id} />
-          <button className="text-sm text-red-500 hover:text-red-700">Delete order</button>
+          <button className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm text-red-500 transition-colors hover:bg-red-50 hover:text-red-700">
+            <Trash2 size={15} strokeWidth={2} />
+            Delete order
+          </button>
         </form>
       </div>
 

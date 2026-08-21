@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { Plus, Trash2 } from 'lucide-react'
 
 type Product = {
   id: string
@@ -98,9 +99,10 @@ export function OrderItemsBuilder({ products }: { products: Product[] }) {
           <button
             type="button"
             onClick={() => removeItem(index)}
-            className="text-sm text-red-500 hover:text-red-700"
+            className="rounded-md p-1.5 text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600"
+            title="Remove"
           >
-            Remove
+            <Trash2 size={15} strokeWidth={2} />
           </button>
         </div>
       ))}
@@ -109,9 +111,10 @@ export function OrderItemsBuilder({ products }: { products: Product[] }) {
         <button
           type="button"
           onClick={addItem}
-          className="text-sm font-medium text-slate-700 hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:underline"
         >
-          + Add line item
+          <Plus size={15} strokeWidth={2} />
+          Add line item
         </button>
         <p className="text-sm text-slate-500">
           Total: <span className="font-semibold text-slate-900">${total.toFixed(2)}</span>
