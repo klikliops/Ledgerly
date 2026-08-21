@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
-import { LayoutDashboard, Package, ShoppingBag, Receipt } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { hasActiveAccess, trialDaysRemaining } from '@/lib/access'
 import { NavLink } from '@/components/nav-link'
@@ -35,16 +34,16 @@ export default async function DashboardLayout({ children }: { children: ReactNod
           <span className="text-lg font-semibold tracking-tight">Ledgerly</span>
         </Link>
         <nav className="space-y-1">
-          <NavLink href="/dashboard" icon={LayoutDashboard}>
+          <NavLink href="/dashboard" icon="overview">
             Overview
           </NavLink>
-          <NavLink href="/dashboard/materials" icon={Package}>
+          <NavLink href="/dashboard/materials" icon="materials">
             Raw materials
           </NavLink>
-          <NavLink href="/dashboard/products" icon={ShoppingBag}>
+          <NavLink href="/dashboard/products" icon="products">
             Finished products
           </NavLink>
-          <NavLink href="/dashboard/orders" icon={Receipt}>
+          <NavLink href="/dashboard/orders" icon="orders">
             Orders
           </NavLink>
         </nav>

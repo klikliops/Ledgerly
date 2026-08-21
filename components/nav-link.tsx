@@ -2,20 +2,28 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import type { LucideIcon } from 'lucide-react'
+import { LayoutDashboard, Package, ShoppingBag, Receipt } from 'lucide-react'
 import type { ReactNode } from 'react'
+
+const icons = {
+  overview: LayoutDashboard,
+  materials: Package,
+  products: ShoppingBag,
+  orders: Receipt,
+} as const
 
 export function NavLink({
   href,
-  icon: Icon,
+  icon,
   children,
 }: {
   href: string
-  icon: LucideIcon
+  icon: keyof typeof icons
   children: ReactNode
 }) {
   const pathname = usePathname()
   const active = href === '/dashboard' ? pathname === href : pathname.startsWith(href)
+  const Icon = icons[icon]
 
   return (
     <Link
