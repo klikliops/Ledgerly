@@ -1,80 +1,58 @@
 import Link from 'next/link'
-import { Package, ShoppingBag, ClipboardCheck, TrendingUp, AlertTriangle, Plus } from 'lucide-react'
+import { Hammer, Eye, EyeOff, Star, Plus, ExternalLink } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
-import { formatCurrency } from '@/lib/format'
 
 export default async function DashboardPage() {
   const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
 
-  const [{ count: materialsCount }, { count: productsCount }, { data: profitSummary }, { data: materials }] =
-    await Promise.all([
-      supabase.from('raw_materials').select('id', { count: 'exact', head: true }),
-      supabase.from('finished_products').select('id', { count: 'exact', head: true }),
-      supabase
-        .from('v_user_profit_summary')
-        .select('total_revenue, total_gross_profit, completed_orders')
-        .eq('user_id', user!.id)
-        .maybeSingle(),
-      supabase
-        .from('raw_materials')
-        .select('id, name, stock_quantity, reorder_threshold')
-        .order('name'),
-    ])
+  const { data: works } = await supabase
+    .from('works')
+    .select('id, published, featured')
 
-  const lowStockItems = (materials ?? []).filter((m) => m.stock_quantity <= m.reorder_threshold)
+  const total = works?.length ?? 0
+  const published = works?.filter((w) => w.published).length ?? 0
+  const drafts = total - published
+  const featured = works?.filter((w) => w.featured).length ?? 0
 
   const stats = [
     {
-      label: 'Raw materials',
-      value: materialsCount ?? 0,
-      href: '/dashboard/materials',
-      icon: Package,
+      label: 'Total works',
+      value: total,
+      icon: Hammer,
       tint: 'bg-indigo-50 text-indigo-600',
     },
     {
-      label: 'Finished products',
-      value: productsCount ?? 0,
-      href: '/dashboard/products',
-      icon: ShoppingBag,
-      tint: 'bg-violet-50 text-violet-600',
-    },
-    {
-      label: 'Completed orders',
-      value: profitSummary?.completed_orders ?? 0,
-      href: '/dashboard/orders',
-      icon: ClipboardCheck,
-      tint: 'bg-sky-50 text-sky-600',
-    },
-    {
-      label: 'Gross profit',
-      value: formatCurrency(profitSummary?.total_gross_profit ?? 0),
-      href: '/dashboard/orders',
-      icon: TrendingUp,
+      label: 'Published',
+      value: published,
+      icon: Eye,
       tint: 'bg-emerald-50 text-emerald-600',
     },
-  ]
-
-  const quickLinks = [
-    { href: '/dashboard/materials', label: 'Raw material' },
-    { href: '/dashboard/products', label: 'Finished product' },
-    { href: '/dashboard/orders/new', label: 'New order' },
+    {
+      label: 'Drafts',
+      value: drafts,
+      icon: EyeOff,
+      tint: 'bg-slate-100 text-slate-600',
+    },
+    {
+      label: 'Featured',
+      value: featured,
+      icon: Star,
+      tint: 'bg-amber-50 text-amber-600',
+    },
   ]
 
   return (
     <div className="space-y-8">
       <div>
         <h1 className="text-xl font-semibold text-slate-900">Overview</h1>
-        <p className="text-sm text-slate-500">Your business at a glance.</p>
+        <p className="text-sm text-slate-500">What&apos;s currently on display.</p>
       </div>
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {stats.map((stat) => (
           <Link
             key={stat.label}
-            href={stat.href}
+            href="/dashboard/works"
             className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
           >
             <span className={`inline-flex h-9 w-9 items-center justify-center rounded-lg ${stat.tint}`}>
@@ -86,37 +64,22 @@ export default async function DashboardPage() {
         ))}
       </div>
 
-      {lowStockItems.length > 0 && (
-        <div className="flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-5">
-          <AlertTriangle size={18} className="mt-0.5 shrink-0 text-amber-500" strokeWidth={2} />
-          <div>
-            <h2 className="text-sm font-medium text-amber-800">Low stock</h2>
-            <ul className="mt-1.5 space-y-1 text-sm text-amber-700">
-              {lowStockItems.map((item) => (
-                <li key={item.id}>
-                  {item.name} — {item.stock_quantity} left (reorder at {item.reorder_threshold})
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      )}
-
       <div className="flex flex-wrap gap-3">
-        {quickLinks.map((link, i) => (
-          <Link
-            key={link.href + link.label}
-            href={link.href}
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-              i === 0
-                ? 'bg-slate-900 text-white hover:bg-slate-800'
-                : 'border border-slate-300 text-slate-700 hover:bg-slate-100'
-            }`}
-          >
-            <Plus size={15} strokeWidth={2.5} />
-            {link.label}
-          </Link>
-        ))}
+        <Link
+          href="/dashboard/works/new"
+          className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-800"
+        >
+          <Plus size={15} strokeWidth={2.5} />
+          New work
+        </Link>
+        <Link
+          href="/"
+          target="_blank"
+          className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100"
+        >
+          <ExternalLink size={15} strokeWidth={2} />
+          View live site
+        </Link>
       </div>
     </div>
   )

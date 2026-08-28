@@ -6,8 +6,8 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const metadata: Metadata = {
-  title: 'Ledgerly',
-  description: 'Inventory, sales, and profit tracking for solo makers.',
+  title: 'Shipyard',
+  description: 'A showcase of software and code projects.',
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

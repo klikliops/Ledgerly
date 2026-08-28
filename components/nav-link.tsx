@@ -2,14 +2,12 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { LayoutDashboard, Package, ShoppingBag, Receipt } from 'lucide-react'
+import { LayoutDashboard, Hammer } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 const icons = {
   overview: LayoutDashboard,
-  materials: Package,
-  products: ShoppingBag,
-  orders: Receipt,
+  works: Hammer,
 } as const
 
 export function NavLink({

@@ -1,11 +1,11 @@
 import Link from 'next/link'
-import { Boxes, Wallet, TrendingUp, CheckCircle2 } from 'lucide-react'
-import { signIn, signUp } from './actions'
+import { Boxes, GitFork, CheckCircle2 } from 'lucide-react'
+import { signIn } from './actions'
 
 const highlights = [
-  { icon: Boxes, text: 'Track raw materials and bill-of-materials costs' },
-  { icon: Wallet, text: 'Log sales across every payment channel' },
-  { icon: TrendingUp, text: 'See gross profit computed automatically' },
+  { icon: Boxes, text: 'A running showcase of shipped and in-progress projects' },
+  { icon: GitFork, text: 'Source, live demos, and the stack behind each one' },
+  { icon: CheckCircle2, text: 'Kept current — one place, always up to date' },
 ]
 
 export default async function LoginPage({
@@ -24,26 +24,26 @@ export default async function LoginPage({
         />
         <Link href="/" className="relative flex items-center gap-2 text-lg font-semibold tracking-tight">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-sm text-slate-900">
-            L
+            S
           </span>
-          Ledgerly
+          Shipyard
         </Link>
 
         <div className="relative">
           <h2 className="text-2xl font-semibold leading-snug">
-            Run your small-batch business on real numbers.
+            Sign in to manage what&apos;s on display.
           </h2>
           <ul className="mt-8 space-y-4">
             {highlights.map((h) => (
               <li key={h.text} className="flex items-start gap-3 text-sm text-slate-300">
-                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-indigo-400" strokeWidth={2} />
+                <h.icon size={18} className="mt-0.5 shrink-0 text-indigo-400" strokeWidth={2} />
                 {h.text}
               </li>
             ))}
           </ul>
         </div>
 
-        <p className="relative text-xs text-slate-500">14-day free trial, no card required.</p>
+        <p className="relative text-xs text-slate-500">Owner sign-in only.</p>
       </div>
 
       <div className="flex flex-1 items-center justify-center bg-slate-50 px-6 py-12">
@@ -51,17 +51,15 @@ export default async function LoginPage({
           <div className="mb-8 text-center lg:hidden">
             <Link href="/" className="inline-flex items-center gap-2 text-lg font-semibold tracking-tight text-slate-900">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-900 text-sm text-white">
-                L
+                S
               </span>
-              Ledgerly
+              Shipyard
             </Link>
           </div>
 
           <div className="mb-8 text-center">
-            <h1 className="text-xl font-semibold text-slate-900">Welcome back</h1>
-            <p className="mt-1 text-sm text-slate-500">
-              Sign in or start your free trial below.
-            </p>
+            <h1 className="text-xl font-semibold text-slate-900">Sign in</h1>
+            <p className="mt-1 text-sm text-slate-500">Owner access to the Shipyard dashboard.</p>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -101,41 +99,13 @@ export default async function LoginPage({
                 Sign in
               </button>
             </form>
-
-            <div className="my-6 flex items-center gap-3 text-xs text-slate-400">
-              <div className="h-px flex-1 bg-slate-200" />
-              New to Ledgerly
-              <div className="h-px flex-1 bg-slate-200" />
-            </div>
-
-            <form action={signUp} className="space-y-3">
-              <div>
-                <label className="mb-1 block text-xs font-medium text-slate-600">Email</label>
-                <input
-                  name="email"
-                  type="email"
-                  required
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-medium text-slate-600">Password</label>
-                <input
-                  name="password"
-                  type="password"
-                  required
-                  minLength={6}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
-                />
-              </div>
-              <button
-                type="submit"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-medium text-slate-900 transition-colors hover:bg-slate-50"
-              >
-                Start 14-day free trial
-              </button>
-            </form>
           </div>
+
+          <p className="mt-6 text-center text-xs text-slate-400">
+            <Link href="/" className="hover:text-slate-600">
+              &larr; Back to the site
+            </Link>
+          </p>
         </div>
       </div>
     </div>
